@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNIVERSAL WEBSITE LINK // SCI-FI HUB</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="scanline"></div>
+
+    <div class="app-container">
+        <header class="hud-header">
+            <div class="logo-area">
+                <span class="pulse-dot"></span>
+                <h1>UNIVERSAL WEBSITE LINK</h1>
+                <span class="version-tag">SYS.v2.0 // MODULAR</span>
+            </div>
+            <div class="controls-area">
+                <input type="text" id="searchInput" class="sci-input" placeholder="Search links or categories...">
+                <button id="openAddModalBtn" class="sci-btn primary">+ ADD LINK</button>
+            </div>
+        </header>
+
+        <nav class="tab-navigation" id="tabNav">
+            <button class="tab-btn active" data-tab="links-hub">ALL LINKS</button>
+            <button class="tab-btn" data-tab="private-vault">18+ VAULT <span id="vaultStatusBadge" class="badge-locked">LOCKED</span></button>
+        </nav>
+
+        <main id="mainViewport">
+            <section id="links-hub" class="module-view active">
+                <div class="category-bar" id="categoryFilterBar">
+                    <button class="cat-chip active" data-cat="ALL">ALL</button>
+                </div>
+                <div class="cards-grid" id="generalLinksGrid"></div>
+            </section>
+
+            <section id="private-vault" class="module-view">
+                <div id="vaultLockScreen" class="vault-gate">
+                    <div class="lock-box">
+                        <h2>RESTRICTED SECTOR // 18+</h2>
+                        <p>Enter Security PIN to unlock private bookmarks (Default: 1234)</p>
+                        <input type="password" id="vaultPinInput" class="sci-input center-text" maxlength="8" placeholder="****">
+                        <div class="vault-actions">
+                            <button id="unlockVaultBtn" class="sci-btn danger">AUTHENTICATE</button>
+                            <button id="changePinBtn" class="sci-btn secondary">SET NEW PIN</button>
+                        </div>
+                        <p id="pinErrorMsg" class="error-text"></p>
+                    </div>
+                </div>
+
+                <div id="vaultUnlockedContent" class="hidden">
+                    <div class="vault-header-bar">
+                        <span class="status-ok">ACCESS GRANTED // PRIVATE MODE</span>
+                        <button id="lockVaultBtn" class="sci-btn secondary">LOCK VAULT</button>
+                    </div>
+                    <div class="cards-grid" id="adultLinksGrid"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="addLinkModal" class="modal-overlay hidden">
+        <div class="modal-panel">
+            <div class="modal-header">
+                <h3>INJECT NEW UNIVERSAL LINK</h3>
+                <button id="closeModalBtn" class="close-btn">&times;</button>
+            </div>
+            <form id="addLinkForm">
+                <label>Website Name</label>
+                <input type="text" id="siteTitle" class="sci-input" required placeholder="e.g. GitHub, Vercel, Custom Site">
+
+                <label>URL (https://...)</label>
+                <input type="url" id="siteUrl" class="sci-input" required placeholder="https://example.com">
+
+                <label>Category Tag</label>
+                <input type="text" id="siteCategory" class="sci-input" required placeholder="e.g. Tech, AI, Entertainment, Private">
+
+                <label>Security Sector</label>
+                <select id="siteSector" class="sci-input">
+                    <option value="general">Standard Sector (Public Hub)</option>
+                    <option value="adult">Restricted Sector (18+ PIN Vault)</option>
+                </select>
+
+                <button type="submit" class="sci-btn primary full-width">SAVE TO MATRIX</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="js/core.js"></script>
+</body>
+</html>
